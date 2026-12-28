@@ -1,0 +1,10 @@
+name = "acc-ban-stats-api"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+
+[vars]
+GITHUB_OWNER = "fak3adm1n"
+GITHUB_REPO = "Acc"
+GITHUB_BRANCH = "main"
+# GitHub Pages 的站点 Origin（注意不要加 /Acc/ 路径）
+ALLOWED_ORIGIN = "https://fak3adm1n.github.io"
