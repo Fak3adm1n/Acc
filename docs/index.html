@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>匿名封禁统计</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">封禁样本库</a>
+      <span class="tag">匿名 · 公开统计</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">COMMUNITY DATA</p>
+      <h1>匿名封禁事件收集</h1>
+      <p class="muted">提交设备与处罚的基础统计信息。请勿填写游戏账号、手机号、真实姓名或其他个人身份信息。</p>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <article class="stat"><span>已收集样本</span><strong id="totalCount">—</strong></article>
+      <article class="stat"><span>最近 30 天</span><strong id="recentCount">—</strong></article>
+      <article class="stat"><span>最近更新</span><strong id="lastUpdated">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEW RECORD</p><h2>提交一条记录</h2></div>
+        <span class="small muted">无需登录</span>
+      </div>
+      <form id="recordForm">
+        <div class="form-grid">
+          <label>手机型号
+            <input name="phoneModel" maxlength="80" placeholder="例如：某品牌某型号" required>
+          </label>
+          <label>安卓版本
+            <input name="androidVersion" maxlength="40" placeholder="例如：Android 16" required>
+          </label>
+          <label>封禁时长
+            <select name="banDuration" required>
+              <option value="">请选择</option>
+              <option>1天</option><option>3天</option><option>7天</option>
+              <option>30天</option><option>永久</option><option>其他/不明确</option>
+            </select>
+          </label>
+          <label>封禁理由
+            <select name="banReason" required>
+              <option value="">请选择</option>
+              <option>第三方工具</option><option>网络波动</option>
+              <option>异常环境</option><option>其他</option><option>不确定</option>
+            </select>
+          </label>
+          <label>日期
+            <input name="eventDate" type="date" required>
+          </label>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label>请勿填写此项<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="form-footer">
+          <p class="small muted">提交后，记录将公开保存在项目的 GitHub 仓库中。</p>
+          <button id="submitButton" type="submit">提交记录</button>
+        </div>
+        <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">PUBLIC DATA</p><h2>已收集记录</h2></div>
+        <button id="refreshButton" class="button secondary" type="button">刷新</button>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="搜索手机型号 / 安卓版本">
+        <select id="durationFilter"><option value="">全部封禁时长</option><option>1天</option><option>3天</option><option>7天</option><option>30天</option><option>永久</option><option>其他/不明确</option></select>
+        <select id="reasonFilter"><option value="">全部封禁理由</option><option>第三方工具</option><option>网络波动</option><option>异常环境</option><option>其他</option><option>不确定</option></select>
+        <button id="exportButton" class="button secondary" type="button">导出 CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>日期</th><th>手机型号</th><th>安卓版本</th><th>封禁时长</th><th>封禁理由</th></tr></thead>
+          <tbody id="recordsBody"><tr><td colspan="5" class="empty">正在加载…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="loadMessage" class="small muted"></p>
+    </section>
+    <footer class="footer">
+      <span>数据由社区提交，仅作匿名汇总统计。</span>
+      <a href="https://github.com/fak3adm1n/Acc" target="_blank" rel="noopener">GitHub 仓库</a>
+    </footer>
+  </main>
+  <script src="./config.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
